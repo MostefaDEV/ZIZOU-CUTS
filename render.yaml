@@ -1,15 +1,15 @@
-# Render Blueprint: one Node web service + one Postgres database.
-# Render dashboard → New → Blueprint → pick this repository.
+# Render Blueprint: the ZIZOU-CUTS web service + its Postgres database.
+# DATABASE_URL is linked from the database automatically.
 #
-# The free plans are fine for trying it out. Before going live, switch BOTH to paid plans
-# (see README, "Before going live"): free web services sleep after 15 minutes without
-# visits, and free Postgres databases expire after 30 days.
+# Free plans for now. Before going live, switch BOTH to paid plans (see README,
+# "Before going live"): free web services sleep after 15 minutes without visits,
+# and free Postgres databases expire after 30 days.
 services:
   - type: web
-    name: zizu-cuts
+    name: ZIZOU-CUTS
     runtime: node
-    plan: free            # starter = always on
-    region: frankfurt     # closest Render region to Algeria
+    plan: free
+    region: frankfurt
     buildCommand: npm ci --omit=dev
     startCommand: npm start
     healthCheckPath: /healthz
@@ -22,19 +22,11 @@ services:
         fromDatabase:
           name: zizu-cuts-db
           property: connectionString
-      - key: SESSION_SECRET
-        generateValue: true
-      # Asked for when you create the Blueprint:
-      - key: ADMIN_PASSWORD
-        sync: false
-      - key: TELEGRAM_BOT_TOKEN
-        sync: false
-      - key: TELEGRAM_CHAT_ID
-        sync: false
 
 databases:
   - name: zizu-cuts-db
-    databaseName: zizu
-    user: zizu
-    plan: free            # basic-256mb = no expiry
+    databaseName: zizu_cuts_db
+    user: zizu_cuts_db_user
+    postgresMajorVersion: "16"
+    plan: free
     region: frankfurt
