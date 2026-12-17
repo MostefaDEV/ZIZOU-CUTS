@@ -137,7 +137,16 @@ test('public site data and pages', async () => {
   assert.equal(site.status, 200);
   assert.equal(site.body.brand.name, 'Zizu Cuts');
   assert.equal(site.body.hours.length, 7);
-  assert.ok(site.body.hours.every((h) => h.open === '12:00' && h.close === '21:00' && !h.closed));
+  assert.ok(site.body.hours.every((h) => h.open === '12:00' && h.close === '21:00'));
+  // Default: closed on Sunday (day 0), open the other six days.
+  assert.deepEqual(site.body.hours.filter((h) => h.closed).map((h) => h.day), [0]);
+  // The other tests book on fixed day offsets, so open every day for them.
+  const allOpen = [0, 1, 2, 3, 4, 5, 6].map((d) => ({ day: d, open: '12:00', close: '21:00', closed: false }));
+  const c = new Client({ connectionString: DB });
+  await c.connect();
+  await c.query(`UPDATE settings SET value = $1 WHERE key = 'hours'`, [JSON.stringify(allOpen)]);
+  await c.end();
+  assert.ok((await req('GET', '/api/site')).body.hours.every((h) => !h.closed));
   assert.ok(site.body.services.length > 0);
   assert.ok(site.body.products.length > 0);
   for (const p of ['/', '/admin', '/b/abcdefghijklmnopqrstuv']) {

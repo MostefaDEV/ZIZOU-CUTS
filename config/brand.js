@@ -57,7 +57,8 @@ module.exports = {
   // Defaults copied into the database on first run.
   defaults: {
     // 0 = Sunday … 6 = Saturday. Times are in Africa/Algiers.
-    hours: [0, 1, 2, 3, 4, 5, 6].map((day) => ({ day, open: '12:00', close: '21:00', closed: false })),
+    // day: 0 = Sunday … 6 = Saturday. Closed on Sundays.
+    hours: [0, 1, 2, 3, 4, 5, 6].map((day) => ({ day, open: '12:00', close: '21:00', closed: day === 0 })),
     socials: {
       instagram: 'https://instagram.com/zizu.cuts',
       tiktok: 'https://www.tiktok.com/@zizu.cuts',
