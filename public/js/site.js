@@ -280,7 +280,7 @@
     }
   }
 
-  const FIELD_ERR = { name: ['fName', 'eName', 'err.name'], instagram: ['fInsta', 'eInsta', 'err.invalid_instagram'], phone: ['fPhone', 'ePhone', 'err.invalid_phone'] };
+  const FIELD_ERR = { name: ['fName', 'eName', 'err.name'], familyName: ['fFamily', 'eFamily', 'err.familyName'], phone: ['fPhone', 'ePhone', 'err.invalid_phone'] };
 
   function clearErrors() {
     Object.values(FIELD_ERR).forEach(([inp, err]) => {
@@ -300,7 +300,7 @@
   function precheck(v) {
     const bad = [];
     if (!v.name.trim()) bad.push('name');
-    if (!/^@?[A-Za-z0-9._]{1,30}$/.test(v.instagram.trim())) bad.push('instagram');
+    if (!v.familyName.trim()) bad.push('familyName');
     const digits = v.phone.replace(/[\s\-().]/g, '');
     if (!/^(0[5-7]\d{8}|(\+|00)?213[5-7]\d{8}|\+[1-9]\d{7,14})$/.test(digits)) bad.push('phone');
     return bad;
@@ -314,7 +314,7 @@
       date: state.date,
       time: state.time,
       name: $('fName').value,
-      instagram: $('fInsta').value.trim().replace(/^@+/, ''),
+      familyName: $('fFamily').value,
       phone: $('fPhone').value,
       website: form.elements.website.value,
     };
@@ -329,7 +329,7 @@
     btn.querySelector('.btn-label').textContent = t('book.sending');
     try {
       const res = await api('/api/bookings', { method: 'POST', body: values });
-      localStorage.setItem('zz_client', JSON.stringify({ name: values.name, instagram: values.instagram, phone: values.phone }));
+      localStorage.setItem('zz_client', JSON.stringify({ name: values.name, familyName: values.familyName, phone: values.phone }));
       Z.myBookings.add({ token: res.token, date: res.date, time: res.time });
       showSent(res.token);
     } catch (err) {
@@ -337,8 +337,8 @@
       btn.querySelector('.btn-label').textContent = t('book.confirm');
       if (err.code === 'validation') {
         const fields = new Set(err.fields.map((f) => f.path));
-        ['name', 'instagram', 'phone'].filter((f) => fields.has(f)).forEach(showFieldError);
-        if (!['name', 'instagram', 'phone'].some((f) => fields.has(f))) $('formError').textContent = t('err.generic');
+        ['name', 'familyName', 'phone'].filter((f) => fields.has(f)).forEach(showFieldError);
+        if (!['name', 'familyName', 'phone'].some((f) => fields.has(f))) $('formError').textContent = t('err.generic');
       } else if (err.code === 'slot_taken' || err.code === 'slot_in_past' || err.code === 'slot_not_offered') {
         $('formError').textContent = t(err.code === 'slot_not_offered' ? 'err.slot_taken' : `err.${err.code}`);
         Z.toast(t(err.code === 'slot_in_past' ? 'err.slot_in_past' : 'err.slot_taken'), 'error');
@@ -594,16 +594,13 @@
     $('step3').addEventListener('submit', submitBooking);
     $('pickedChange').addEventListener('click', () => $('step2').scrollIntoView({ behavior: 'smooth', block: 'start' }));
     $('lookupForm').addEventListener('submit', lookup);
-    const errFor = { fName: 'eName', fInsta: 'eInsta', fPhone: 'ePhone' };
+    const errFor = { fName: 'eName', fFamily: 'eFamily', fPhone: 'ePhone' };
     Object.entries(errFor).forEach(([id, err]) =>
       $(id).addEventListener('input', () => {
         $(id).removeAttribute('aria-invalid');
         $(err).textContent = '';
       })
     );
-    $('fInsta').addEventListener('input', (e) => {
-      if (e.target.value.startsWith('@')) e.target.value = e.target.value.replace(/^@+/, '');
-    });
     $('picked').querySelector('.picked-icon').appendChild(icon('clock'));
 
     // Pre-fill from the client's last booking on this phone.
@@ -611,7 +608,7 @@
       const saved = JSON.parse(localStorage.getItem('zz_client') || 'null');
       if (saved) {
         $('fName').value = saved.name || '';
-        $('fInsta').value = saved.instagram || '';
+        $('fFamily').value = saved.familyName || '';
         $('fPhone').value = saved.phone || '';
         $('lPhone').value = saved.phone || '';
       }

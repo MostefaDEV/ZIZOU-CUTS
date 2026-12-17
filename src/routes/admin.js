@@ -62,7 +62,7 @@ router.get('/bookings', async (req, res) => {
   res.json({
     today,
     bookings: rows.map((b) => ({
-      id: b.id, date: b.date, time: b.time, status: b.status, name: b.name, phone: b.phone,
+      id: b.id, date: b.date, time: b.time, status: b.status, name: b.name, family_name: b.family_name, phone: b.phone,
       instagram: b.instagram, client_id: b.client_id, haircut_count: b.haircut_count,
       gift_due: b.haircut_count >= loyalty.GOAL - 1, haircut_logged: b.haircut_logged,
       decided_via: b.decided_via, created_at: b.created_at,

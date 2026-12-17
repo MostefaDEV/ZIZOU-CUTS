@@ -18,12 +18,6 @@ const phone = z
     return p;
   });
 
-const instagram = z
-  .string()
-  .max(64)
-  .transform((s) => s.trim().replace(/^@+/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/.*$/, ''))
-  .pipe(z.string().regex(/^[A-Za-z0-9._]{1,30}$/, 'invalid_instagram'));
-
 const date = z.string().refine(isValidDate, 'invalid_date');
 const time = z.string().regex(TIME_RE, 'invalid_time').refine((t) => t.endsWith(':00') || t.endsWith(':30'), 'invalid_time');
 
@@ -39,7 +33,7 @@ const schemas = {
     date,
     time,
     name: cleanText(60),
-    instagram,
+    familyName: cleanText(60),
     phone,
     website: z.string().max(0).optional(), // honeypot: real people never fill it
   }),
@@ -48,8 +42,8 @@ const schemas = {
   gift: z.object({ gift: cleanText(80) }),
   newClient: z.object({
     name: cleanText(60),
+    familyName: z.union([cleanText(60), z.literal('')]).optional(),
     phone,
-    instagram: z.union([instagram, z.literal('')]).optional(),
   }),
   hours: z
     .array(

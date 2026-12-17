@@ -50,7 +50,7 @@ function algiersTime() {
 
 let phoneSeq = 10000000;
 const newPhone = () => `05${String(phoneSeq++).padStart(8, '0')}`;
-const booking = (over = {}) => ({ date: algiersDate(2), time: '12:00', name: 'Test Client', instagram: 'test.client', phone: newPhone(), ...over });
+const booking = (over = {}) => ({ date: algiersDate(2), time: '12:00', name: 'Test', familyName: 'Client', phone: newPhone(), ...over });
 
 const tgFind = (method) => tgCalls.filter((c) => c.method === method);
 const waitFor = async (fn, ms = 3000) => {
@@ -165,7 +165,8 @@ test('booking input is validated', async () => {
   const cases = [
     [{ phone: '12345' }, 'phone'],
     [{ phone: '0450123456' }, 'phone'], // not a mobile
-    [{ instagram: 'bad name!' }, 'instagram'],
+    [{ familyName: '  ' }, 'familyName'],
+    [{ familyName: undefined }, 'familyName'],
     [{ name: '   ' }, 'name'],
     [{ time: '12:15' }, 'time'],
     [{ time: '25:00' }, 'time'],
@@ -197,7 +198,7 @@ let accepted; // shared with later tests
 
 test('booking → pending → Telegram Accept → booked for everyone', async () => {
   const before = tgFind('sendMessage').length;
-  const body = booking({ time: '14:00', name: 'Yacine B.', instagram: '@yacine.b' });
+  const body = booking({ time: '14:00', name: 'Yacine', familyName: 'Benali' });
   const r = await req('POST', '/api/bookings', { body });
   assert.equal(r.status, 201);
   assert.equal(r.body.status, 'pending');
@@ -206,8 +207,8 @@ test('booking → pending → Telegram Accept → booked for everyone', async ()
   // Zizu gets a message with the client details and Accept / Decline buttons.
   const msg = await waitFor(() => tgFind('sendMessage')[before]);
   assert.equal(String(msg.body.chat_id), CHAT_ID);
-  assert.match(msg.body.text, /Yacine B\./);
-  assert.match(msg.body.text, /@yacine\.b/);
+  assert.match(msg.body.text, /Yacine Benali/);
+  assert.doesNotMatch(msg.body.text, /instagram/i);
   assert.match(msg.body.text, /0\d{3} \d{2} \d{2} \d{2}/);
   assert.match(msg.body.text, /14:00/);
   const [accept, decline] = msg.body.reply_markup.inline_keyboard[0];
@@ -426,7 +427,7 @@ test('loyalty card: only admin adds, gift at the 10th, reset after gift', async 
 });
 
 test('walk-in clients can be added by phone', async () => {
-  const r = await req('POST', '/api/admin/clients', { admin: true, body: { name: 'Walk In', phone: '0770 11 22 33', instagram: '' } });
+  const r = await req('POST', '/api/admin/clients', { admin: true, body: { name: 'Walk', familyName: 'In', phone: '0770 11 22 33' } });
   assert.equal(r.status, 201);
   assert.equal((await req('POST', '/api/admin/clients', { admin: true, body: { name: 'Dup', phone: '+213770112233' } })).body.error, 'phone_exists');
 });

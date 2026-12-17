@@ -162,16 +162,18 @@
     return h(`article.bk.st-${b.status}`, {},
       h('div.bk-time', {}, b.time),
       h('div.bk-head', {},
-        h('button.link-btn.bk-name', { type: 'button', onclick: () => openClient(b.client_id) }, b.name),
+        h('button.link-btn.bk-name', { type: 'button', onclick: () => openClient(b.client_id) }, fullName(b)),
         h(`span.pill.pill-${b.status}`, {}, t(`status.${b.status}`)),
         b.gift_due ? h('span.pill.pill-gift', {}, `🎁 ${t('admin.giftDue')}`) : null),
       h('div.bk-meta', {},
         h('a', { href: `tel:${b.phone}`, dir: 'ltr' }, Z.fmtPhone(b.phone)),
-        h('a', { href: `https://instagram.com/${b.instagram}`, target: '_blank', rel: 'noopener', dir: 'ltr' }, `@${b.instagram}`),
+        b.instagram ? h('a', { href: `https://instagram.com/${b.instagram}`, target: '_blank', rel: 'noopener', dir: 'ltr' }, `@${b.instagram}`) : null,
         h('a', { href: wa, target: '_blank', rel: 'noopener' }, 'WhatsApp'),
         h('span.loy', {}, `${b.haircut_count} / ${GOAL}`)),
       actions);
   }
+
+  const fullName = (x) => [x.name, x.family_name].filter(Boolean).join(' ');
 
   // ---------- Clients ----------
   let searchTimer = null;
@@ -198,7 +200,7 @@
       list.appendChild(
         h(`button.cl${c.gift_due ? '.is-gift' : ''}`, { type: 'button', onclick: () => openClient(c.id) },
           ring(c.haircut_count),
-          h('span.cl-main', {}, h('span.cl-name', {}, c.name), h('span.cl-sub', {}, `${Z.fmtPhone(c.phone)}${c.instagram ? ` · @${c.instagram}` : ''}`)),
+          h('span.cl-main', {}, h('span.cl-name', {}, fullName(c)), h('span.cl-sub', {}, `${Z.fmtPhone(c.phone)}${c.instagram ? ` · @${c.instagram}` : ''}`)),
           c.gift_due ? h('span.pill.pill-gift', {}, `🎁 ${t('admin.giftDue')}`) : null)
       )
     );
@@ -209,14 +211,14 @@
     const f = e.target;
     const btn = f.querySelector('button');
     try {
-      await busy(btn, () => api('/api/admin/clients', { method: 'POST', body: { name: f.name.value, phone: f.phone.value, instagram: f.instagram.value.replace(/^@+/, '') } }));
+      await busy(btn, () => api('/api/admin/clients', { method: 'POST', body: { name: f.name.value, familyName: f.familyName.value, phone: f.phone.value } }));
       f.reset();
       f.hidden = true;
       await loadClients();
     } catch (ex) {
       if (ex.code === 'validation') {
         const p = ex.fields.map((x) => x.path);
-        Z.toast(p.includes('phone') ? t('err.invalid_phone') : p.includes('instagram') ? t('err.invalid_instagram') : t('err.name'), 'error');
+        Z.toast(p.includes('phone') ? t('err.invalid_phone') : p.includes('familyName') ? t('err.familyName') : t('err.name'), 'error');
       } else fail(ex);
     }
   }
@@ -294,7 +296,7 @@
     );
 
     box.append(
-      h('h2.cd-name', { id: 'sheetTitle' }, c.name),
+      h('h2.cd-name', { id: 'sheetTitle' }, fullName(c)),
       h('p.cd-sub', {},
         h('a', { href: `tel:${c.phone}`, dir: 'ltr' }, Z.fmtPhone(c.phone)),
         c.instagram ? h('a', { href: `https://instagram.com/${c.instagram}`, target: '_blank', rel: 'noopener', dir: 'ltr' }, `@${c.instagram}`) : null),

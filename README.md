@@ -33,7 +33,7 @@ Clients scan the QR code in the shop (or tap the link in Instagram), pick a day 
 
 **Admin side (Zizu only)**
 - **Planning:** today and the next 14 days. Accept or decline pending requests, cancel a confirmed booking (the slot becomes free again), and tap **Haircut done · +1** after the cut.
-- **Clients:** search by name, phone or Instagram, see each card (x / 10) and history, add a walk-in client, use **+1 haircut** or undo the last +1. Clients with 9 haircuts are flagged **Gift due** and listed first. Zizu then picks the gift (free haircut, protein, creatine, or anything typed in), taps **Give the gift**, and the card goes back to 0. The gift stays in the client's history.
+- **Clients:** search by first name, family name or phone, see each card (x / 10) and history, add a walk-in client, use **+1 haircut** or undo the last +1. Clients with 9 haircuts are flagged **Gift due** and listed first. Zizu then picks the gift (free haircut, protein, creatine, or anything typed in), taps **Give the gift**, and the card goes back to 0. The gift stays in the client's history.
 - **Site:** opening hours per day, price list (in 3 languages), products (photo, name, description), social links, address and map, and the logo.
 - **QR code:** preview, plus PNG (1200 px) and SVG downloads. The code points to `PUBLIC_URL/?src=qr`.
 

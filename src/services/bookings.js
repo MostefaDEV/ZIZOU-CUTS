@@ -67,7 +67,7 @@ async function availability(date) {
  * makes a second live booking for the same slot fail inside Postgres, so two
  * people pressing Confirm at the same instant can never both get it.
  */
-async function createBooking({ date, time, name, instagram, phone }) {
+async function createBooking({ date, time, name, familyName, phone }) {
   const today = todayLocal();
   if (date < today || date > addDays(today, brand.bookingDaysAhead)) throw new BookingError('date_out_of_range');
   const hours = await getSetting('hours');
@@ -84,10 +84,10 @@ async function createBooking({ date, time, name, instagram, phone }) {
     if (!slot.bookable) throw new BookingError('slot_in_past');
 
     const { rows: [client] } = await c.query(
-      `INSERT INTO clients (phone, name, instagram) VALUES ($1, $2, $3)
-       ON CONFLICT (phone) DO UPDATE SET name = EXCLUDED.name, instagram = EXCLUDED.instagram, updated_at = now()
+      `INSERT INTO clients (phone, name, family_name) VALUES ($1, $2, $3)
+       ON CONFLICT (phone) DO UPDATE SET name = EXCLUDED.name, family_name = EXCLUDED.family_name, updated_at = now()
        RETURNING id`,
-      [phone, name, instagram]
+      [phone, name, familyName]
     );
 
     const { rows: [{ n }] } = await c.query(
@@ -99,9 +99,9 @@ async function createBooking({ date, time, name, instagram, phone }) {
 
     try {
       const { rows: [b] } = await c.query(
-        `INSERT INTO bookings (token, client_id, name, instagram, phone, starts_at)
+        `INSERT INTO bookings (token, client_id, name, family_name, phone, starts_at)
          VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
-        [token, client.id, name, instagram, phone, slot.starts_at]
+        [token, client.id, name, familyName, phone, slot.starts_at]
       );
       return b;
     } catch (err) {

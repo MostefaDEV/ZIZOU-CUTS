@@ -77,10 +77,11 @@ async function listClients(q = '') {
   const term = q.trim().slice(0, 60);
   const digits = term.replace(/\D/g, '').replace(/^0/, '');
   const { rows } = await query(
-    `SELECT c.id, c.name, c.phone, c.instagram, c.haircut_count, c.created_at,
+    `SELECT c.id, c.name, c.family_name, c.phone, c.instagram, c.haircut_count, c.created_at,
             (SELECT max(starts_at) FROM bookings b WHERE b.client_id = c.id AND b.status = 'accepted') AS last_visit
      FROM clients c
-     WHERE $1 = '' OR c.name ILIKE '%' || $1 || '%' OR c.instagram ILIKE '%' || $1 || '%'
+     WHERE $1 = '' OR (c.name || ' ' || coalesce(c.family_name, '')) ILIKE '%' || $1 || '%'
+           OR c.family_name ILIKE '%' || $1 || '%' OR c.instagram ILIKE '%' || $1 || '%'
            OR ($2 <> '' AND c.phone LIKE '%' || $2 || '%')
      ORDER BY (c.haircut_count >= $3) DESC, c.updated_at DESC
      LIMIT 200`,
@@ -89,11 +90,11 @@ async function listClients(q = '') {
   return rows.map((r) => ({ ...r, gift_due: giftDue(r.haircut_count) }));
 }
 
-async function createClient({ name, phone, instagram }) {
+async function createClient({ name, phone, familyName }) {
   const { rows } = await query(
-    `INSERT INTO clients (name, phone, instagram) VALUES ($1, $2, NULLIF($3, ''))
+    `INSERT INTO clients (name, phone, family_name) VALUES ($1, $2, NULLIF($3, ''))
      ON CONFLICT (phone) DO NOTHING RETURNING id`,
-    [name, phone, instagram || '']
+    [name, phone, familyName || '']
   );
   if (!rows.length) throw new BookingError('phone_exists', 409);
   return rows[0];
