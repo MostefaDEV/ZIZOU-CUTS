@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="{{LANG}}" dir="ltr" data-default-lang="{{LANG}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{NAME}} · Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#15110D">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600&family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/common.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</head>
+<body>
+  <!-- Login -->
+  <main class="login" id="login" hidden>
+    <form class="login-card" id="loginForm" novalidate>
+      <p class="login-brand">{{NAME}}</p>
+      <h1 class="login-title" data-i18n="admin.login">Connexion</h1>
+      <div class="field">
+        <label for="password" data-i18n="admin.password">Mot de passe</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="form-error" id="loginError" role="alert"></p>
+      <button class="btn btn-primary btn-xl btn-block" type="submit"><span class="btn-label" data-i18n="admin.signIn">Se connecter</span><span class="spinner" aria-hidden="true"></span></button>
+      <div class="lang-switch" role="group" aria-label="Language"></div>
+    </form>
+  </main>
+
+  <!-- App -->
+  <div class="app" id="app" hidden>
+    <header class="a-top">
+      <p class="a-brand">{{NAME}}</p>
+      <div class="a-top-right">
+        <div class="lang-switch" role="group" aria-label="Language"></div>
+        <button class="btn btn-ghost btn-s" id="logout" data-i18n="admin.logout">Déconnexion</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="schedule" aria-selected="true"><span class="tab-ico" data-ico="clock"></span><span data-i18n="admin.tab.schedule">Planning</span><span class="tab-badge" id="pendingBadge" hidden></span></button>
+      <button role="tab" data-tab="clients" aria-selected="false"><span class="tab-ico" data-ico="scissors"></span><span data-i18n="admin.tab.clients">Clients</span></button>
+      <button role="tab" data-tab="site" aria-selected="false"><span class="tab-ico" data-ico="pin"></span><span data-i18n="admin.tab.site">Site</span></button>
+      <button role="tab" data-tab="qr" aria-selected="false"><span class="tab-ico" data-ico="qr"></span><span data-i18n="admin.tab.qr">QR</span></button>
+    </nav>
+
+    <main class="a-main">
+      <section class="panel" id="tab-schedule" role="tabpanel">
+        <div class="a-days" id="aDays"></div>
+        <div class="a-list" id="aBookings"></div>
+      </section>
+
+      <section class="panel" id="tab-clients" role="tabpanel" hidden>
+        <div class="c-bar">
+          <input type="search" id="cSearch" data-i18n-ph="admin.search" autocomplete="off">
+          <button class="btn btn-secondary" id="cAdd" data-i18n="admin.addClient">Nouveau client</button>
+        </div>
+        <form class="c-new" id="cNew" hidden novalidate>
+          <input name="name" data-i18n-ph="book.name" maxlength="60" required>
+          <input name="phone" type="tel" inputmode="tel" dir="ltr" data-i18n-ph="book.phonePh" maxlength="20" required>
+          <div class="input-prefix" dir="ltr"><span aria-hidden="true">@</span><input name="instagram" data-i18n-ph="book.instagramPh" autocapitalize="none" maxlength="40"></div>
+          <button class="btn btn-primary" type="submit" data-i18n="admin.add">Ajouter</button>
+        </form>
+        <div class="a-list" id="cList"></div>
+      </section>
+
+      <section class="panel" id="tab-site" role="tabpanel" hidden>
+        <div class="s-block">
+          <h2 data-i18n="admin.hoursTitle">Horaires</h2>
+          <div id="hoursEdit" class="hours-edit"></div>
+          <button class="btn btn-primary" id="saveHours" data-i18n="admin.save">Enregistrer</button>
+        </div>
+        <div class="s-block">
+          <h2 data-i18n="admin.pricesTitle">Tarifs</h2>
+          <div id="servicesEdit" class="rows-edit"></div>
+          <button class="btn btn-secondary" id="addService" data-i18n="admin.add">Ajouter</button>
+        </div>
+        <div class="s-block">
+          <h2 data-i18n="admin.productsTitle">Produits</h2>
+          <div id="productsEdit" class="rows-edit"></div>
+          <button class="btn btn-secondary" id="addProduct" data-i18n="admin.add">Ajouter</button>
+        </div>
+        <div class="s-block">
+          <h2 data-i18n="admin.socialsTitle">Réseaux sociaux</h2>
+          <form id="socialsForm" class="grid-form" novalidate>
+            <div class="field"><label for="sInsta">Instagram</label><input id="sInsta" name="instagram" type="url" dir="ltr" placeholder="https://instagram.com/…"></div>
+            <div class="field"><label for="sTiktok">TikTok</label><input id="sTiktok" name="tiktok" type="url" dir="ltr" placeholder="https://www.tiktok.com/@…"></div>
+            <div class="field"><label for="sFb">Facebook</label><input id="sFb" name="facebook" type="url" dir="ltr" placeholder="https://facebook.com/…"></div>
+            <div class="field"><label for="sWa">WhatsApp</label><input id="sWa" name="whatsapp" inputmode="numeric" dir="ltr" placeholder="213550123456"><p class="field-hint" data-i18n="admin.whatsappHint"></p></div>
+            <button class="btn btn-primary" type="submit" data-i18n="admin.save">Enregistrer</button>
+          </form>
+        </div>
+        <div class="s-block">
+          <h2 data-i18n="admin.addressTitle">Adresse</h2>
+          <form id="addressForm" class="grid-form" novalidate>
+            <div class="field"><label for="adLine" data-i18n="admin.address">Adresse</label><input id="adLine" name="line" maxlength="200"></div>
+            <div class="field"><label for="adQuery" data-i18n="admin.mapQuery">Google Maps</label><input id="adQuery" name="mapQuery" maxlength="200"></div>
+            <button class="btn btn-primary" type="submit" data-i18n="admin.save">Enregistrer</button>
+          </form>
+        </div>
+        <div class="s-block">
+          <h2 data-i18n="admin.logoTitle">Logo</h2>
+          <div class="logo-edit">
+            <div class="logo-preview" id="logoPreview"></div>
+            <div class="logo-actions">
+              <label class="btn btn-secondary file-btn"><span data-i18n="admin.uploadLogo">Choisir un logo</span><input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp"></label>
+              <button class="btn btn-danger" id="logoRemove" data-i18n="admin.removeLogo">Retirer</button>
+              <p class="field-hint" data-i18n="admin.imageHint"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="tab-qr" role="tabpanel" hidden>
+        <div class="qr-card">
+          <h2 data-i18n="admin.qrTitle">QR code</h2>
+          <p class="qr-lead" id="qrLead"></p>
+          <img id="qrImg" alt="QR code" width="320" height="320">
+          <div class="qr-actions">
+            <a class="btn btn-primary" href="/api/admin/qr.png?download=1" data-i18n="admin.qrPng">PNG</a>
+            <a class="btn btn-secondary" href="/api/admin/qr.svg?download=1" data-i18n="admin.qrSvg">SVG</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Client sheet -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <button class="sheet-close" data-close data-i18n-label="admin.close" aria-label="Fermer"></button>
+      <div id="sheetContent"></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="{{LANG}}" dir="ltr" data-default-lang="{{LANG}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{NAME}} · Réservation</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#15110D">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600&family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/status.css">
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/common.js" defer></script>
+  <script src="/js/booking.js" defer></script>
+</head>
+<body>
+  <header class="s-top">
+    <a class="s-brand" href="/">{{NAME}}</a>
+    <div class="lang-switch" role="group" aria-label="Langue / Language / اللغة"></div>
+  </header>
+  <main class="s-main">
+    <div class="ticket" id="ticket" data-status="loading" aria-live="polite">
+      <div class="ticket-top">
+        <p class="ticket-hello" id="hello"></p>
+        <div class="ticket-mark" id="mark" aria-hidden="true"></div>
+        <h1 class="ticket-status" id="statusText">…</h1>
+        <p class="ticket-lead" id="statusLead"></p>
+      </div>
+      <div class="ticket-cut" aria-hidden="true"></div>
+      <div class="ticket-bottom">
+        <p class="ticket-day" id="day"></p>
+        <p class="ticket-time" id="time"></p>
+      </div>
+    </div>
+    <div class="s-actions" id="actions"></div>
+    <p class="s-note" id="note" data-i18n="status.save"></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="{{LANG}}" dir="ltr" data-default-lang="{{LANG}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{NAME}} · Annaba</title>
+  <meta name="description" content="{{TAGLINE}}">
+  <meta name="theme-color" content="#15110D">
+  <meta property="og:title" content="{{NAME}}">
+  <meta property="og:description" content="{{TAGLINE}}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{URL}}/">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600&family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/common.js" defer></script>
+  <script src="/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#book" data-i18n="hero.book">Réserver maintenant</a>
+
+  <header class="topbar">
+    <a class="topbar-brand" href="#top">
+      <span class="topbar-logo" id="topLogo"></span>
+      <span class="topbar-name" data-brand-name>{{NAME}}</span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Langue / Language / اللغة"></div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="pole" aria-hidden="true"><span class="pole-cap"></span><span class="pole-glass"><span class="pole-stripes"></span></span><span class="pole-cap"></span></div>
+      <div class="hero-body">
+        <div class="hero-logo" id="heroLogo"></div>
+        <h1 class="hero-title" id="heroTitle" data-brand-name>{{NAME}}</h1>
+        <p class="hero-tagline" id="heroTagline">{{TAGLINE}}</p>
+        <p class="hero-status" id="heroStatus" hidden></p>
+        <a class="hero-mybooking" id="heroMyBooking" hidden></a>
+        <a class="btn btn-primary btn-xl hero-cta" href="#book" data-i18n="hero.book">Réserver maintenant</a>
+        <nav class="socials" id="socials" data-i18n-label="social.title" aria-label="Réseaux sociaux"></nav>
+      </div>
+    </section>
+
+    <!-- HOURS -->
+    <section class="section" id="hours" aria-labelledby="hoursTitle">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="hoursTitle" data-i18n="hours.title">Horaires</h2>
+        <ul class="hours reveal" id="hoursList"></ul>
+      </div>
+    </section>
+
+    <!-- PRICES -->
+    <section class="section" id="prices" aria-labelledby="pricesTitle">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="pricesTitle" data-i18n="prices.title">Tarifs</h2>
+        <div class="price-board reveal">
+          <ul class="prices" id="priceList"></ul>
+          <p class="price-note" data-i18n="prices.note">Paiement sur place, en espèces.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="section section-book" id="book" aria-labelledby="bookTitle">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="bookTitle" data-i18n="book.title">Réserver une coupe</h2>
+        <p class="section-lead reveal" data-i18n="book.lead"></p>
+
+        <div class="book-panel reveal">
+          <div class="step" id="step1">
+            <h3 class="step-title"><span class="step-num">1</span><span data-i18n="book.step1">Choisissez un jour</span></h3>
+            <div class="days" id="days" role="listbox" data-i18n-label="book.step1"></div>
+          </div>
+
+          <div class="step" id="step2">
+            <h3 class="step-title"><span class="step-num">2</span><span data-i18n="book.step2">Choisissez une heure</span></h3>
+            <div class="slots" id="slots" role="listbox" data-i18n-label="book.step2" aria-live="polite"></div>
+          </div>
+
+          <form class="step step-form" id="step3" novalidate hidden>
+            <h3 class="step-title"><span class="step-num">3</span><span data-i18n="book.step3">Vos coordonnées</span></h3>
+            <div class="picked" id="picked">
+              <span class="picked-icon" aria-hidden="true"></span>
+              <span class="picked-text" id="pickedText"></span>
+              <button type="button" class="link-btn" id="pickedChange" data-i18n="book.change">Changer</button>
+            </div>
+
+            <div class="field">
+              <label for="fName" data-i18n="book.name">Nom</label>
+              <input id="fName" name="name" autocomplete="name" maxlength="60" required data-i18n-ph="book.namePh">
+              <p class="field-error" id="eName"></p>
+            </div>
+            <div class="field">
+              <label for="fInsta" data-i18n="book.instagram">Instagram</label>
+              <div class="input-prefix" dir="ltr"><span aria-hidden="true">@</span><input id="fInsta" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" required data-i18n-ph="book.instagramPh"></div>
+              <p class="field-error" id="eInsta"></p>
+            </div>
+            <div class="field">
+              <label for="fPhone" data-i18n="book.phone">Téléphone</label>
+              <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required dir="ltr" data-i18n-ph="book.phonePh" aria-describedby="hPhone">
+              <p class="field-hint" id="hPhone" data-i18n="book.phoneHint"></p>
+              <p class="field-error" id="ePhone"></p>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+            <p class="form-error" id="formError" role="alert"></p>
+            <button class="btn btn-primary btn-xl btn-block" id="confirmBtn" type="submit">
+              <span class="btn-label" data-i18n="book.confirm">Confirmer la réservation</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <div class="sent" id="sent" hidden role="status">
+            <div class="sent-mark"></div>
+            <p class="sent-title" data-i18n="book.sent">Demande envoyée</p>
+            <p class="sent-lead" data-i18n="book.sentLead"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOYALTY -->
+    <section class="section" id="loyalty" aria-labelledby="loyaltyTitle">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="loyaltyTitle" data-i18n="loyalty.title">Carte de fidélité</h2>
+        <p class="section-lead reveal" data-i18n="loyalty.lead"></p>
+        <form class="lookup reveal" id="lookupForm" novalidate>
+          <label class="sr-only" for="lPhone" data-i18n="book.phone">Téléphone</label>
+          <input id="lPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" dir="ltr" data-i18n-ph="book.phonePh" required>
+          <button class="btn btn-secondary" type="submit"><span class="btn-label" data-i18n="loyalty.check">Voir ma carte</span><span class="spinner" aria-hidden="true"></span></button>
+        </form>
+        <p class="field-error" id="lookupError" role="alert"></p>
+
+        <div class="card-stamps" id="stampCard" aria-live="polite">
+          <div class="card-head">
+            <span class="card-brand" data-brand-name>{{NAME}}</span>
+            <span class="card-count" id="cardCount">0 / 10</span>
+          </div>
+          <div class="stamps" id="stamps"></div>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress"><span class="progress-fill" id="progressFill"></span></div>
+          <p class="card-msg" id="cardMsg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section" id="products" aria-labelledby="productsTitle">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="productsTitle" data-i18n="products.title">Les produits de Zizu</h2>
+      </div>
+      <div class="products" id="productList"></div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="section" id="visit" aria-labelledby="visitTitle">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="visitTitle" data-i18n="visit.title">Nous trouver</h2>
+        <div class="visit reveal">
+          <div class="visit-info">
+            <p class="address" id="address"></p>
+            <div class="visit-actions">
+              <a class="btn btn-secondary" id="directions" target="_blank" rel="noopener"><span data-i18n="visit.directions">Itinéraire</span></a>
+              <a class="btn btn-ghost" id="waLink" target="_blank" rel="noopener" hidden><span data-i18n="visit.whatsapp">WhatsApp</span></a>
+            </div>
+          </div>
+          <div class="map"><iframe id="map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name" data-brand-name>{{NAME}}</p>
+        <p class="footer-sub" id="footerSub"></p>
+      </div>
+      <nav class="socials socials-small" id="socialsFooter" aria-label="Social"></nav>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" id="stickyCta" aria-hidden="true">
+    <a class="btn btn-primary btn-block" href="#book" tabindex="-1" data-i18n="hero.book">Réserver maintenant</a>
+  </div>
+</body>
+</html>
