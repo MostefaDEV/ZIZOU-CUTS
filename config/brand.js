@@ -29,6 +29,9 @@ module.exports = {
     brassLight: '#F0C96A',
     cream: '#F3EAD9', // main text
     muted: '#B4A691', // secondary text (AA contrast on bg)
+    poleRed: '#C8202F', // classic barber-pole stripes
+    poleBlue: '#2456A6',
+    neon: '#FF4D5E', // the "OUVERT" neon sign
   },
 
   defaultLanguage: 'fr', // fr | en | ar

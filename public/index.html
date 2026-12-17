@@ -13,7 +13,7 @@
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600&family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Monoton&family=Instrument+Sans:wght@400;500;600&family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/site.css">
@@ -34,18 +34,47 @@
 
   <main id="top">
     <!-- HERO -->
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="pole" aria-hidden="true"><span class="pole-cap"></span><span class="pole-glass"><span class="pole-stripes"></span></span><span class="pole-cap"></span></div>
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-tools" id="heroTools" aria-hidden="true"></div>
+      <div class="pole" aria-hidden="true">
+        <span class="pole-ball"></span>
+        <span class="pole-cap"></span>
+        <span class="pole-glass"><span class="pole-stripes"></span></span>
+        <span class="pole-cap pole-cap-bottom"></span>
+      </div>
+
       <div class="hero-body">
-        <div class="hero-logo" id="heroLogo"></div>
+        <button type="button" class="shop-sign" id="shopSign" aria-label="Barber shop">
+          <span class="sign-chains" aria-hidden="true"><span></span><span></span></span>
+          <span class="sign-board">
+            <span class="sign-logo" id="heroLogo"></span>
+            <span class="sign-text">
+              <span class="sign-kicker">Barber shop</span>
+              <span class="sign-city" id="signCity">Annaba</span>
+            </span>
+          </span>
+        </button>
+
         <h1 class="hero-title" id="heroTitle" data-brand-name>{{NAME}}</h1>
         <p class="hero-tagline" id="heroTagline">{{TAGLINE}}</p>
-        <p class="hero-status" id="heroStatus" hidden></p>
+
+        <div class="neon-row">
+          <div class="neon" id="neon" data-on="false" aria-hidden="true"><span class="neon-text" id="neonText">OPEN</span></div>
+          <p class="hero-status" id="heroStatus"></p>
+        </div>
+
         <a class="hero-mybooking" id="heroMyBooking" hidden></a>
-        <a class="btn btn-primary btn-xl hero-cta" href="#book" data-i18n="hero.book">Réserver maintenant</a>
+        <a class="btn btn-primary btn-xl hero-cta" href="#book">
+          <span class="cta-ico" aria-hidden="true"></span><span data-i18n="hero.book">Réserver maintenant</span>
+        </a>
         <nav class="socials" id="socials" data-i18n-label="social.title" aria-label="Réseaux sociaux"></nav>
       </div>
+      <p class="hero-hint" aria-hidden="true" data-i18n="hero.tapHint">Touchez pour couper ✂</p>
     </section>
+
+    <!-- Scrolling services band, like a shop awning -->
+    <div class="marquee-wrap" aria-hidden="true"><div class="marquee"><div class="marquee-track" id="marquee"></div></div></div>
 
     <!-- HOURS -->
     <section class="section" id="hours" aria-labelledby="hoursTitle">
@@ -137,7 +166,7 @@
         </form>
         <p class="field-error" id="lookupError" role="alert"></p>
 
-        <div class="card-stamps" id="stampCard" aria-live="polite">
+        <div class="card-stamps tilt" id="stampCard" aria-live="polite">
           <div class="card-head">
             <span class="card-brand" data-brand-name>{{NAME}}</span>
             <span class="card-count" id="cardCount">0 / 10</span>
