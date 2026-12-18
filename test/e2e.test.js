@@ -149,6 +149,11 @@ test('public site data and pages', async () => {
   assert.ok((await req('GET', '/api/site')).body.hours.every((h) => !h.closed));
   assert.ok(site.body.services.length > 0);
   assert.ok(site.body.products.length > 0);
+  // Default products come with their photo, served as a real JPEG.
+  assert.ok(site.body.products.every((p) => /^\/img\/\d+/.test(p.image || '')), 'every default product has a photo');
+  const photo = await fetch(BASE + site.body.products[0].image);
+  assert.equal(photo.status, 200);
+  assert.equal(photo.headers.get('content-type'), 'image/jpeg');
   for (const p of ['/', '/admin', '/b/abcdefghijklmnopqrstuv']) {
     const r = await req('GET', p);
     assert.equal(r.status, 200, p);

@@ -79,6 +79,7 @@ module.exports = {
     products: [
       {
         name: 'Matte Clay',
+        photo: 'matte-clay.jpg', // file in src/db/default-photos
         description: {
           fr: 'Tenue forte, fini mat. Pour les coiffures texturées.',
           en: 'Strong hold, matte finish. For textured styles.',
@@ -87,6 +88,7 @@ module.exports = {
       },
       {
         name: 'Beard Oil',
+        photo: 'beard-oil.jpg',
         description: {
           fr: 'Adoucit la barbe et calme la peau après le rasage.',
           en: 'Softens the beard and calms the skin after a shave.',
@@ -95,6 +97,7 @@ module.exports = {
       },
       {
         name: 'Sea Salt Spray',
+        photo: 'sea-salt-spray.jpg',
         description: {
           fr: 'Du volume et de la texture avant le séchage.',
           en: 'Volume and texture before blow-drying.',
