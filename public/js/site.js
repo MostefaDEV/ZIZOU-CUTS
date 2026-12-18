@@ -18,6 +18,8 @@
     title.innerHTML = '';
     name.split(/\s+/).forEach((w) => title.appendChild(h('span.word', {}, h('span', {}, w))));
     title.setAttribute('aria-label', name);
+    fitTitle();
+    document.fonts?.ready.then(fitTitle);
 
     const logo = site.logo
       ? `<img src="${site.logo}" alt="${name.replace(/"/g, '')}" width="116" height="116">`
@@ -30,6 +32,19 @@
     $('shopSign').setAttribute('aria-label', `${t('sign.kicker')} · ${name}`);
     $('footerSub').textContent = `${t('footer.rights', { city: site.brand.city })} · © ${new Date().getFullYear()}`;
     document.title = `${name} · ${site.brand.city}`;
+  }
+
+  /** Shrink the big hero title so its longest word fits the screen (e.g. "HAIRSTYLE" on a phone). */
+  function fitTitle() {
+    const title = $('heroTitle');
+    const box = title.parentElement;
+    title.style.fontSize = '';
+    const avail = box.clientWidth;
+    const widest = Math.max(0, ...[...title.querySelectorAll('.word > span')].map((s) => s.getBoundingClientRect().width));
+    if (avail && widest > avail) {
+      const size = parseFloat(getComputedStyle(title).fontSize);
+      title.style.fontSize = `${Math.floor((size * avail * 0.98) / widest)}px`;
+    }
   }
 
   function renderSocials() {
@@ -589,6 +604,11 @@
     Z.applyLang();
     setupChrome();
     setupHero();
+    let fitTimer = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(fitTimer);
+      fitTimer = setTimeout(() => site && fitTitle(), 120);
+    });
     setupTilt();
     document.querySelector('.cta-ico').appendChild(icon('scissors', 'ico'));
     $('step3').addEventListener('submit', submitBooking);

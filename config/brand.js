@@ -8,8 +8,8 @@
  */
 module.exports = {
   // Shown in the hero, the browser tab, the Telegram messages and the QR card.
-  name: 'Zizu Cuts',
-  barberName: 'Zizu',
+  name: 'Zizou Hairstyle',
+  barberName: 'Zizou',
   city: 'Annaba',
 
   // Short tagline per language.

@@ -1,4 +1,4 @@
-# Zizu Cuts: booking site for a barber in Annaba
+# Zizou Hairstyle: booking site for a barber in Annaba
 
 Clients scan the QR code in the shop (or tap the link in Instagram), pick a day and a 30-minute slot, and send a request. Zizu gets it on Telegram with **Accept** and **Decline** buttons, and the client follows the answer on a status page. The site also has a 10-haircut loyalty card tied to the phone number, plus an admin side where Zizu runs everything.
 
@@ -76,7 +76,7 @@ After the first run, change hours, prices, products, socials, address and logo f
 
 1. In Telegram, open **@BotFather** (it has the blue check mark).
 2. Send `/newbot`.
-3. Give it a display name, e.g. `Zizu Cuts Réservations`.
+3. Give it a display name, e.g. `Zizou Hairstyle Réservations`.
 4. Give it a username ending in `bot`, e.g. `zizucuts_booking_bot`.
 5. BotFather replies with a **token** like `7123456789:AAH...`. That is `TELEGRAM_BOT_TOKEN`. Keep it secret: anyone with it controls the bot.
 6. Optional: `/setuserpic` (logo) and `/setdescription`.

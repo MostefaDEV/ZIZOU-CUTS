@@ -135,7 +135,7 @@ test('startup registers the Telegram webhook with its secret', async () => {
 test('public site data and pages', async () => {
   const site = await req('GET', '/api/site');
   assert.equal(site.status, 200);
-  assert.equal(site.body.brand.name, 'Zizu Cuts');
+  assert.equal(site.body.brand.name, 'Zizou Hairstyle');
   assert.equal(site.body.hours.length, 7);
   assert.ok(site.body.hours.every((h) => h.open === '12:00' && h.close === '21:00'));
   // Default: closed on Sunday (day 0), open the other six days.
@@ -152,7 +152,7 @@ test('public site data and pages', async () => {
   for (const p of ['/', '/admin', '/b/abcdefghijklmnopqrstuv']) {
     const r = await req('GET', p);
     assert.equal(r.status, 200, p);
-    assert.match(r.text, /Zizu Cuts/);
+    assert.match(r.text, /Zizou Hairstyle/);
   }
   const home = await req('GET', '/');
   assert.match(home.res.headers.get('content-security-policy'), /default-src 'self'/);
@@ -496,7 +496,7 @@ test('QR code downloads (PNG and SVG) point to the public site', async () => {
   const png = await fetch(`${BASE}/api/admin/qr.png?download=1`, { headers: { Cookie: cookie } });
   assert.equal(png.status, 200);
   assert.equal(png.headers.get('content-type'), 'image/png');
-  assert.match(png.headers.get('content-disposition'), /zizu-cuts-qr\.png/);
+  assert.match(png.headers.get('content-disposition'), /zizou-hairstyle-qr\.png/);
   const buf = Buffer.from(await png.arrayBuffer());
   assert.equal(buf.subarray(1, 4).toString(), 'PNG');
   const svg = await fetch(`${BASE}/api/admin/qr.svg?download=1`, { headers: { Cookie: cookie } });
